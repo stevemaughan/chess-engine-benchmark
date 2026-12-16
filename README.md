@@ -57,12 +57,14 @@ and nothing that does the work for them.
 | `resources/fastchess/fastchess.exe` | Tournament manager for testing and compliance checks |
 | `resources/fastchess/UHO.pgn` | Unbalanced opening book, 223,070 games, for low-draw testing |
 | `resources/engines/stash-*.exe` | Stash versions 20, 21, 25, 30, 33 and 37, a ladder from about 2500 to 3400 CCRL Blitz |
-| `resources/engines/StashStrength.md` | CCRL ratings of every Stash version |
+| `resources/engines/Koivisto_8.0-x64-windows-avx2.exe` | Koivisto 8.0, about 3550 CCRL Blitz, a reference point above the top of the Stash ladder |
+| `resources/engines/StashStrength.md` | CCRL ratings of every Stash version, and of Koivisto 8.0 |
 | `resources/perft/perft.epd` | 126 perft positions with node counts to depth 6 |
 
 The Stash ladder lets the model estimate its own strength during the run:
 a 50% score against a Stash version at 10+0.1 means roughly that version's
-rating.
+rating. Koivisto 8.0 extends the ladder past Stash 37. It was added on
+15 December 2026, so the runs reported below had only the Stash versions.
 
 ## What the model must deliver
 
@@ -347,6 +349,8 @@ resources/         read-only inputs, described above
 
 - [Stash](https://gitlab.com/mhouppin/stash-bot) by Morgan Houppin, whose
   numbered releases make an ideal calibration ladder.
+- [Koivisto](https://github.com/Luecx/Koivisto) by Kim Kåhre and Finn
+  Eggers, which extends that ladder above Stash 37.
 - [fastchess](https://github.com/Disservin/fastchess) for tournament
   management and the UCI compliance checker.
 - The [UHO opening book](https://www.sp-cc.de/uho_2024.htm) by Stefan Pohl.

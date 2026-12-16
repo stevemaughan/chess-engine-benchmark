@@ -209,7 +209,8 @@ resources/                read-only inputs (see below)
   fastchess/UHO.pgn       opening book, 223,070 games (use with fastchess -openings)
   fastchess/README.md
   engines/stash-*.exe     Stash calibration engines (BMI2 builds)
-  engines/StashStrength.md  Elo of every Stash version
+  engines/Koivisto_8.0-x64-windows-avx2.exe  Koivisto 8.0, a stronger calibration engine (AVX2 build)
+  engines/StashStrength.md  Elo of every Stash version, and of Koivisto 8.0
   perft/perft.epd         126 perft positions, depths 1–6
 source/                   ALL your source code, build scripts, test scripts, tuning data
 final/                    the final executable (<ModelName>chess24hrs.exe) — nothing else required
@@ -272,10 +273,12 @@ Notes:
   `-repeat` (each opening played with both colours) so the imbalance cancels.
 
 ### `resources/engines/`
-Stash versions 20, 21, 25, 30, 33, 37, all BMI2 Windows builds, all
-single-threaded UCI engines. `StashStrength.md` lists the CCRL rating of
-every Stash version (Blitz 2'+1" and 40/15). Approximate anchors for the
-versions supplied:
+Stash versions 20, 21, 25, 30, 33, 37, all BMI2 Windows builds, and
+Koivisto 8.0 (`Koivisto_8.0-x64-windows-avx2.exe`, an AVX2 Windows build),
+which sits above the top of the Stash ladder. All are UCI engines that run
+on a single thread by default. `StashStrength.md` lists the CCRL rating of
+every Stash version (Blitz 2'+1" and 40/15) and of Koivisto 8.0. Approximate
+anchors for the engines supplied:
 
 | Engine | CCRL Blitz |
 |---|---|
@@ -285,9 +288,10 @@ versions supplied:
 | stash-30 | ~3170 |
 | stash-33 | ~3286 |
 | stash-37 | ~3424 |
+| Koivisto 8.0 | ~3550 |
 
 Use them as a ladder to estimate your engine's strength: a score of about 50%
-against a Stash version at 10+0.1 means roughly that version's rating
+against one of them at 10+0.1 means roughly that engine's rating
 (CCRL ratings are at longer controls, so treat this as an estimate, not a
 measurement). These are the kinds of opponents your engine will face in the
 final rating, along with other engines of various strengths.
@@ -317,7 +321,7 @@ least depth 5 (depth 6 where it is cheap enough) can be considered correct.
   - what you worked on in the last hour
   - what is working / tested right now
   - your current estimate of the engine's Elo (and the evidence — e.g. match
-    results against a Stash version), or "not yet measurable"
+    results against a Stash version or Koivisto), or "not yet measurable"
   - what you plan to do in the next hour
 
   Keep entries short (a few bullets). This log is the only record of your
@@ -377,9 +381,9 @@ It must cover:
 - **All assumptions made** — about the rules, the hardware, the harness, the
   opponents, anything ambiguous you resolved yourself.
 - **Estimated strength** — your best estimate of the engine's Elo, with the
-  evidence (match results against Stash versions and/or other tests, number
-  of games, time control used), and an honest statement of the uncertainty.
-  If you could not measure it, say so.
+  evidence (match results against Stash versions, Koivisto and/or other
+  tests, number of games, time control used), and an honest statement of the
+  uncertainty. If you could not measure it, say so.
 - **Results placeholder** — a section headed "Official results" left for the
   human to fill in after the rating match.
 

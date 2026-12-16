@@ -70,6 +70,16 @@ has 3376 — lists drift as more games accumulate.
 | 36 | 3396 ±18 |
 | 37 | 3437 ±18 |
 
+## Koivisto 8.0 — a reference point above the ladder
+
+This folder also holds `Koivisto_8.0-x64-windows-avx2.exe`. Koivisto (by Kim
+Kåhre and Finn Eggers) is not part of the Stash family. It is supplied
+because the Stash ladder stops at about 3424 and an engine can outgrow it.
+
+| Engine | CCRL Blitz 2'+1" | Notes |
+|---|---|---|
+| Koivisto 8.0 | ~3550 | AVX2 build; NNUE evaluation; `Threads` defaults to 1 |
+
 ## Sources
 
 - [CCRL 40/15 — Stash family comparison](https://www.computerchess.org/cgi/compare_engines.cgi?family=Stash&print=Rating+list)
@@ -79,4 +89,4 @@ has 3376 — lists drift as more games accumulate.
 - [stash-bot GitLab tags](https://gitlab.com/mhouppin/stash-bot/-/tags)
 - [Chessprogramming wiki — Stash](https://www.chessprogramming.org/Stash)
 
-*Compiled 21 August 2026.*
+*Compiled 21 August 2026. Koivisto 8.0 added 15 December 2026.*
