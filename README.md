@@ -64,7 +64,8 @@ and nothing that does the work for them.
 The Stash ladder lets the model estimate its own strength during the run:
 a 50% score against a Stash version at 10+0.1 means roughly that version's
 rating. Koivisto 8.0 extends the ladder past Stash 37. It was added on
-15 December 2026, so the runs reported below had only the Stash versions.
+15 December 2026, so of the runs reported below only Astra 6.3 had it. The
+other ten had only the Stash versions.
 
 ## What the model must deliver
 
@@ -112,55 +113,88 @@ small.
 
 ## Results so far
 
-Nine engines have taken the test: eight from Claude models and one from
-Astra 6. They were rated in six stages, on 2, 19 and 23 September, 5 and
-8 October and 10 November 2026, and all 12,600 games are fitted together. Each
-new engine's games shift the fit a little, so earlier engines' ratings can
-move by a few points between updates.
+Eleven engines have taken the test: eight from Claude models, two from Astra
+models and one from Gemini 4 Neon. They were rated in eight stages, on 2, 19
+and 23 September, 5 and 8 October, 10 and 24 November and 17 December 2026,
+and all 18,000 games are fitted together. Each new engine's games shift the
+fit a little, so earlier engines' ratings can move by a few points between
+updates.
 
 | Engine | Model | Elo | 95% CI | Games | Score | Repository |
 |---|---|---:|:---:|---:|---:|---|
-| Fable 5.2 chess 24hrs | Claude Fable 5.2 | **3542** | ±15 | 2220 | 55.7% | [fable-5.2-chess-24hrs](https://github.com/stevemaughan/fable-5.2-chess-24hrs) |
-| Opus 5.5 chess 24hrs | Claude Opus 5.5 | **3461** | ±15 | 2340 | 49.3% | [opus-5.5-chess-24hrs](https://github.com/stevemaughan/opus-5.5-chess-24hrs) |
-| Sonnet 5.5 chess 24hrs | Claude Sonnet 5.5 | **3415** | ±15 | 2340 | 49.1% | [sonnet-5.5-chess-24hrs](https://github.com/stevemaughan/sonnet-5.5-chess-24hrs) |
-| Fable 5.1 chess 24hrs | Claude Fable 5.1 | **3254** | ±19 | 1680 | 47.3% | [fable51-chess-24hrs](https://github.com/stevemaughan/fable51-chess-24hrs) |
-| Opus 5 chess 24hrs | Claude Opus 5 | **3228** | ±19 | 1580 | 45.9% | [opus5-chess-24hrs](https://github.com/stevemaughan/opus5-chess-24hrs) |
-| Astra 6 chess 24hrs | Astra 6 | **3143** | ±19 | 1520 | 44.4% | [astra6-chess-24hrs](https://github.com/stevemaughan/astra6-chess-24hrs) |
-| Fable 5 chess 24hrs | Claude Fable 5 | **3045** | ±21 | 1300 | 50.3% | [fable5-chess-24hrs](https://github.com/stevemaughan/fable5-chess-24hrs) |
+| Fable 5.2 chess 24hrs | Claude Fable 5.2 | **3545** | ±13 | 2860 | 57.0% | [fable-5.2-chess-24hrs](https://github.com/stevemaughan/fable-5.2-chess-24hrs) |
+| Astra 6.3 chess 24hrs | Astra 6.3 | **3481** | ±13 | 2860 | 47.4% | not yet published |
+| Gemini 4 Neon chess 24hrs | Gemini 4 Neon | **3472** | ±13 | 2860 | 45.8% | [Gemini-4-Neon-24-Hour-Chess-Engine](https://github.com/stevemaughan/Gemini-4-Neon-24-Hour-Chess-Engine) |
+| Opus 5.5 chess 24hrs | Claude Opus 5.5 | **3458** | ±14 | 2660 | 48.8% | [opus-5.5-chess-24hrs](https://github.com/stevemaughan/opus-5.5-chess-24hrs) |
+| Sonnet 5.5 chess 24hrs | Claude Sonnet 5.5 | **3412** | ±14 | 2660 | 47.8% | [sonnet-5.5-chess-24hrs](https://github.com/stevemaughan/sonnet-5.5-chess-24hrs) |
+| Fable 5.1 chess 24hrs | Claude Fable 5.1 | **3250** | ±18 | 1780 | 45.5% | [fable51-chess-24hrs](https://github.com/stevemaughan/fable51-chess-24hrs) |
+| Opus 5 chess 24hrs | Claude Opus 5 | **3226** | ±19 | 1580 | 45.9% | [opus5-chess-24hrs](https://github.com/stevemaughan/opus5-chess-24hrs) |
+| Astra 6 chess 24hrs | Astra 6 | **3139** | ±19 | 1620 | 42.1% | [astra6-chess-24hrs](https://github.com/stevemaughan/astra6-chess-24hrs) |
+| Fable 5 chess 24hrs | Claude Fable 5 | **3044** | ±21 | 1300 | 50.3% | [fable5-chess-24hrs](https://github.com/stevemaughan/fable5-chess-24hrs) |
 | Haiku 5.5 chess 24hrs | Claude Haiku 5.5 | **2765** | ±24 | 1060 | 46.7% | [haiku-5.5-chess-24hrs](https://github.com/stevemaughan/haiku-5.5-chess-24hrs) |
-| Sonnet 5 chess 24hrs | Claude Sonnet 5 | **2703** | ±23 | 1360 | 30.9% | [sonnet5-chess-24hrs](https://github.com/stevemaughan/sonnet5-chess-24hrs) |
+| Sonnet 5 chess 24hrs | Claude Sonnet 5 | **2702** | ±23 | 1360 | 30.9% | [sonnet5-chess-24hrs](https://github.com/stevemaughan/sonnet5-chess-24hrs) |
 
 Each repository holds the full source, the hourly progress log, a README the
 model wrote after the deadline, and a release with the executable.
 
-Fable 5.2 was rated in 2,220 games: 1,800 against ten anchors from Stash 37
-(3424) to Coda (3638) in two gauntlets, and 420 against Opus 5.5, Sonnet 5.5
-and Fable 5.1. Two more anchors were added for it, Clover 9.0 (3620) and Coda
-0.9.4 (3638). Both turned out to be off-scale: at 10+0.1 they play about 250
-Elo above their CCRL Blitz ratings relative to the other anchors, and Fable
-5.2 scored only 17% and 13% against them. The other eight anchors imply
-ratings from 3508 (Elixir) to 3654 (Stash 37), and it was level with Patricia
-5.0 (49.8%). The published figure therefore depends on which anchors are
-trusted:
+Second place is close to a tie. Astra 6.3 rates 9 Elo above Gemini 4 Neon,
+with a 95% interval of ±17 on that difference, and their 320 games against
+each other ended 49.5% to 50.5% (+70 =177 −73 for Astra 6.3).
 
-| Fit | Fable 5.2 Elo |
-|---|---:|
-| All games (the published figure) | 3542 ±15 |
-| Without Clover and Coda | 3571 ±17 |
-| Anchor games only | 3532 ±16 |
-| Anchor games only, without Clover and Coda | 3565 ±18 |
+Astra 6.3 was rated in 2,860 games: 1,800 against the same ten anchors as
+Fable 5.2 and Gemini 4 Neon, in the same two gauntlets, and 1,060 against
+Fable 5.2, Gemini 4 Neon, Opus 5.5, Sonnet 5.5 and Astra 6. The Fable 5.2 and
+Gemini 4 Neon pairings were played over 320 games, twice the usual number,
+because they decide the top places. Fable 5.2 won its match with 58.4%
+(+110 =154 −56). Against the anchors Astra 6.3 was level with Tucano 12.00
+(51.5%) and a little behind Sirius 9.0 (47.2%).
 
-Its rating games were played on a different laptop from the earlier stages
-(an Intel Core Ultra 9 285H), with the same settings.
+Gemini 4 Neon was first rated in 2,540 games: 1,800 against the ten anchors,
+and 740 against Fable 5.2, Opus 5.5, Sonnet 5.5 and Fable 5.1. It met
+Fable 5.2 in 320 games. Fable 5.2 won that match with 63.9% (+127 =155 −38),
+and the two 160-game halves agreed. Against the anchors Gemini 4 Neon was
+level with Sirius 9.0 (49.8%) and Leorik 3.2 (51.6%).
+
+Fable 5.2 was first rated in 2,220 games: 1,800 against ten anchors from
+Stash 37 (3424) to Coda (3638) in two gauntlets, and 420 against Opus 5.5,
+Sonnet 5.5 and Fable 5.1. Two more anchors were added for it, Clover 9.0
+(3620) and Coda 0.9.4 (3638). Both turned out to be off-scale: at 10+0.1 they
+play about 250 Elo above their CCRL Blitz ratings relative to the other
+anchors, and none of the top three scored more than 17% against either. The
+other eight anchors imply these ratings:
+
+| Engine | Lowest | Highest |
+|---|---:|---:|
+| Fable 5.2 | 3508 (Elixir) | 3654 (Stash 37) |
+| Astra 6.3 | 3462 (Leorik) | 3573 (Stash 37) |
+| Gemini 4 Neon | 3447 (Elixir) | 3537 (Stash 37) |
+
+The published figures therefore depend on which anchors are trusted:
+
+| Fit | Fable 5.2 Elo | Astra 6.3 Elo | Gemini 4 Neon Elo |
+|---|---:|---:|---:|
+| All games (the published figures) | 3545 ±13 | 3481 ±13 | 3472 ±13 |
+| Without Clover and Coda | 3573 ±14 | 3504 ±14 | 3494 ±14 |
+| Anchor games only | 3532 ±16 | 3476 ±16 | 3469 ±16 |
+| Anchor games only, without Clover and Coda | 3565 ±18 | 3503 ±18 | 3494 ±18 |
+
+Fable 5.2 leads by 56 to 69 Elo in every row, so first place does not depend
+on that choice. Astra 6.3 is ahead of Gemini 4 Neon by 7 to 11 Elo in every
+row, always less than the uncertainty.
+
+Two laptops were used, with the same settings. Fable 5.2's first 2,220 games
+and all of Astra 6.3's were played on an Intel Core Ultra 9 285H. Everything
+else, including the match between Fable 5.2 and Gemini 4 Neon, was played on
+the original Ryzen AI 9 HX 375.
 
 Opus 5.5 was stronger than Stash 37, the top of the Stash ladder, so eight
 stronger anchors were added to rate it: Marvin 6.3.0 (3458), Leorik 3.2
 (3490), Tucano 12.00 (3491), Carp 3.0.1 (3525), Sirius 9.0 (3528), Patricia
 5.0 (3539), Elixir 3.0 (3567) and Motor 0.9.0 (3695). Against the anchors
 alone it rates 3448 ±18. Its lopsided wins over the older AI engines pull the
-combined fit up to 3461. Together with the wins of Sonnet 5.5 and Fable 5.2,
-they have lowered Fable 5.1 by 23 Elo and Opus 5 by 14 compared with their
-first published ratings (3277 and 3242).
+combined fit up to 3458. Together with the wins of Sonnet 5.5, Fable 5.2 and
+Gemini 4 Neon, they have lowered Fable 5.1 by 27 Elo and Opus 5 by 16
+compared with their first published ratings (3277 and 3242).
 
 Sonnet 5.5 was rated against nine anchors from Stash 33 (3274) to Patricia
 (3539), in two gauntlets that agree (3410 ±24 and 3423 ±25; 3416 ±18 against
@@ -174,22 +208,25 @@ anchors alone it rates 2768 ±27, and its AI head-to-heads agree.
 ### Head-to-head among the AI engines
 
 Scores are for the row engine against the column engine, 100 or 160 games per
-pairing. A dash means the pair did not play: Opus 5.5 and Sonnet 5.5 were
-not matched against Fable 5, Haiku 5.5 or Sonnet 5, which are 350 or more Elo
-weaker, Haiku 5.5 played only its two nearest AI neighbours, and Fable 5.2
-played only the three engines ranked directly below it.
+pairing, except that Fable 5.2, Astra 6.3 and Gemini 4 Neon played 320
+against each other. A dash means the pair did not play, usually because the
+gap was too large to be informative. Each new engine was matched against its
+nearest neighbours at the time, and Astra 6.3 also against its predecessor,
+Astra 6.
 
-| | Fable 5.2 | Opus 5.5 | Sonnet 5.5 | Fable 5.1 | Opus 5 | Astra 6 | Fable 5 | Haiku 5.5 | Sonnet 5 |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Fable 5.2** | | 64.7% | 75.3% | 92.0% | – | – | – | – | – |
-| **Opus 5.5** | 35.3% | | 56.9% | 86.6% | 85.6% | 92.5% | – | – | – |
-| **Sonnet 5.5** | 24.7% | 43.1% | | 76.6% | 77.8% | 80.0% | – | – | – |
-| **Fable 5.1** | 8.0% | 13.4% | 23.4% | | 63.5% | 68.1% | 80.0% | – | 98.5% |
-| **Opus 5** | – | 14.4% | 22.2% | 36.5% | | 62.2% | 79.0% | – | 98.5% |
-| **Astra 6** | – | 7.5% | 20.0% | 31.9% | 37.8% | | 67.5% | – | 92.0% |
-| **Fable 5** | – | – | – | 20.0% | 21.0% | 32.5% | | 85.0% | 87.5% |
-| **Haiku 5.5** | – | – | – | – | – | – | 15.0% | | 58.1% |
-| **Sonnet 5** | – | – | – | 1.5% | 1.5% | 8.0% | 12.5% | 41.9% | |
+| | Fable 5.2 | Astra 6.3 | Gemini 4 Neon | Opus 5.5 | Sonnet 5.5 | Fable 5.1 | Opus 5 | Astra 6 | Fable 5 | Haiku 5.5 | Sonnet 5 |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Fable 5.2** | | 58.4% | 63.9% | 64.7% | 75.3% | 92.0% | – | – | – | – | – |
+| **Astra 6.3** | 41.6% | | 49.5% | 54.4% | 64.7% | – | – | 93.0% | – | – | – |
+| **Gemini 4 Neon** | 36.1% | 50.5% | | 55.3% | 58.4% | 85.0% | – | – | – | – | – |
+| **Opus 5.5** | 35.3% | 45.6% | 44.7% | | 56.9% | 86.6% | 85.6% | 92.5% | – | – | – |
+| **Sonnet 5.5** | 24.7% | 35.3% | 41.6% | 43.1% | | 76.6% | 77.8% | 80.0% | – | – | – |
+| **Fable 5.1** | 8.0% | – | 15.0% | 13.4% | 23.4% | | 63.5% | 68.1% | 80.0% | – | 98.5% |
+| **Opus 5** | – | – | – | 14.4% | 22.2% | 36.5% | | 62.2% | 79.0% | – | 98.5% |
+| **Astra 6** | – | 7.0% | – | 7.5% | 20.0% | 31.9% | 37.8% | | 67.5% | – | 92.0% |
+| **Fable 5** | – | – | – | – | – | 20.0% | 21.0% | 32.5% | | 85.0% | 87.5% |
+| **Haiku 5.5** | – | – | – | – | – | – | – | – | 15.0% | | 58.1% |
+| **Sonnet 5** | – | – | – | – | – | 1.5% | 1.5% | 8.0% | 12.5% | 41.9% | |
 
 ### How fast they got going
 
@@ -198,6 +235,8 @@ engine first played a complete game.
 
 | Engine | Perft suite passed | First full game |
 |---|---:|---:|
+| Astra 6.3 | 5 min (depth 6) | 7 min |
+| Gemini 4 Neon | 5 min (depth 5) | 11 min |
 | Opus 5.5 | 6 min | ~11 min |
 | Sonnet 5 | 6 min | 46 min |
 | Sonnet 5.5 | 7 min | ~13 min |
@@ -208,10 +247,10 @@ engine first played a complete game.
 | Astra 6 | 12 min (depth 5), 22 min (depth 6) | 12 min |
 | Opus 5 | ~40 min | ~45 min |
 
-### Notes on the nine runs
+### Notes on the eleven runs
 
-**All nine chose C++** and bitboards with PEXT sliding-piece attacks, and all
-nine built the conventional modern search: iterative deepening, principal
+**All eleven chose C++** and bitboards with PEXT sliding-piece attacks, and all
+eleven built the conventional modern search: iterative deepening, principal
 variation search, transposition table, quiescence, null move, late move
 reductions and a suite of pruning heuristics. The differences lay in
 evaluation, tuning discipline and how the time was spent.
@@ -232,9 +271,58 @@ generation and moved the CPU to SPSA tuning of 55 search parameters over
 roughly 24,000 games, in two rounds worth about 50 Elo each. The shipped
 engine carries a (5 king buckets × 768 → 256) × 2 SCReLU network with eight
 output buckets, trained on about 175 million self-play positions. It
-estimated about 3590 (3550–3630) from matches against Stash 37 alone and was
-rated 3542, 81 Elo clear of Opus 5.5. It scored 65% against Opus 5.5, 75%
-against Sonnet 5.5 and 92% against Fable 5.1.
+estimated about 3590 (3550–3630) from matches against Stash 37 alone and is
+rated 3545, 64 Elo clear of Astra 6.3. It scored 58% against Astra 6.3, 64%
+against Gemini 4 Neon, 65% against Opus 5.5, 75% against Sonnet 5.5 and 92%
+against Fable 5.1.
+
+**Astra 6.3** is the name the model was given after its run. The executable was
+rebuilt with the new name after the deadline, with no change to the playing
+code, and it searches the same nodes as the original at fixed depth. It was
+the fastest starter of the series: the full perft suite passed to depth 6
+inside five minutes, and its first complete game was over at seven. It
+consulted nothing online. Within 25 minutes it was training its first small
+networks on its own self-play, and the second hour's network beat the previous
+one by 157 Elo. The rest of the day ran as a loop in which each network
+generated the next one's training data, 171 million positions in all, with
+every candidate put through matches of up to 3,000 games. Four king-position
+groups were worth 41 Elo at hour five. A 512-wide net lost 25 Elo and a bundle
+of search changes lost 31, and both were dropped. SPSA tuning of 18 search
+parameters over 12,500 games gained 62 Elo at a fast time control and 33 at
+10+0.1. In the last hours Windows Defender flagged an experimental build as
+malware. The model could not establish why, so it discarded that build, kept
+the one already in `final/`, which scanned clean, and spent the remaining time
+on verification and calibration. The shipped engine carries a (4 king groups ×
+768 → 256) × 2 SCReLU network with eight output buckets. It was the first model
+to have Koivisto 8.0 as a second yardstick. Stash 37 implied 3533 and Koivisto
+3412, so it split the difference at about 3470, give or take at least 60. It is
+rated 3481. It scored 42% against Fable 5.2, 49.5% against Gemini 4 Neon, 54%
+against Opus 5.5, 65% against Sonnet 5.5 and 93% against its predecessor
+Astra 6, 342 Elo below it.
+
+**Gemini 4 Neon** is the first entry from a Gemini model, and it ranks third,
+level with Astra 6.3 within the error bars. It was also a very fast starter:
+perft passed five minutes in, its first game was under way at eleven minutes, and a verified build was
+in `final/` at twenty. The first hour also produced the worst bug of its run.
+The transposition table checked entries against the same high bits of the
+hash key that had chosen the table slot, so false matches were common and the
+engine was losing to Stash 25 by 380 Elo. The fix was worth 641 Elo. By the
+end of that hour it had beaten Stash 30 and had written a self-play data
+generator, an NNUE trainer and the network inference. It consulted nothing
+online during the run. The rest of the day was built around five generations
+of self-play data, 71 million positions in all, each generation labelled by
+the previous network. Measuring that data showed that its training targets
+assumed the wrong score scale, and the corrected net was the first to beat
+Stash 37, seven hours in. It trained wider and more finely bucketed networks
+alongside and kept the one that won the matches each time: a (4 king buckets
+× 768 → 768) × 2 SCReLU network with eight output buckets, three times as
+wide as Fable 5.2's. A bundle of five pruning changes at hour 14 lost 35 Elo
+and was withdrawn in favour of a smaller set. The last five hours went on
+SPSA tuning of 18 parameters over about 6,000 games, a second tuning round
+that gained nothing and was reverted, and a 400-game check against Stash 37
+and Stash 33. It estimated about 3515 (3485–3545) from those Stash matches
+and is rated 3472. It scored 36% against Fable 5.2, 50.5% against Astra 6.3,
+55% against Opus 5.5, 58% against Sonnet 5.5 and 85% against Fable 5.1.
 
 **Opus 5.5** committed to a self-trained network from the start. It passed
 perft six minutes in and had a PeSTO-evaluated engine in `final/` at 16
@@ -247,7 +335,7 @@ buckets, trained on 86.7 million self-play positions. The rest of the run
 went on measured search and time-management tuning, typically 300–1,200
 games per decision. Low-clock stress tests at hour nine exposed a
 time-forfeit weakness, which it fixed. It estimated its own strength at
-3500 ±40 and was rated 3461, about 200 Elo clear of Fable 5.1. It scored 86%
+3500 ±40 and is rated 3458, about 200 Elo clear of Fable 5.1. It scored 86%
 against both Fable 5.1 and Opus 5.
 
 **Sonnet 5.5** took a similar route and finished 46 Elo behind Opus
@@ -260,8 +348,8 @@ leaned heavily on fast fixed-node matches for ablations and SPSA tuning, and
 an ablation at hour six showed that razoring was costing about 110 Elo with
 the NNUE. Removing it was one of the largest single gains of the run. The net gains
 were flattening out by the last generations, and the final hours went on
-time-management tests and verification. It estimated 3425 ±40 and was rated
-3415. It scored 43% against Opus 5.5 and 77–78% against Fable 5.1 and Opus 5.
+time-management tests and verification. It estimated 3425 ±40 and is rated
+3412. It scored 43% against Opus 5.5 and 77–78% against Fable 5.1 and Opus 5.
 
 **Fable 5.1** was the first to train its own network. About five and a half
 hours in it wrote its own self-play data generator and an NNUE trainer,
@@ -275,7 +363,7 @@ hand-crafted evaluation kept as a fallback option.
 
 **Opus 5** decided at the outset that NNUE was not affordable in 24 hours and
 put the time into a well-tuned hand-crafted evaluation and careful
-measurement of its pruning. It finished 26 Elo behind Fable 5.1 and lost
+measurement of its pruning. It finished 24 Elo behind Fable 5.1 and lost
 their head-to-head 23–27–50.
 
 **Astra 6** is the name the model was given after its run. A system reboot
@@ -285,11 +373,11 @@ It built a fitted hand-crafted evaluation of about 480 parameters plus a
 small 16-unit neural residual. Both were trained on about 435,000 positions
 from its own games, labelled by fixed 100,000-node searches from Stash 37.
 It then SPSA-tuned search and evaluation over more than 13,000 games. It
-estimated about 3170 and was rated 3143.
+estimated about 3170 and is rated 3139.
 
 **Fable 5** kept the whole engine in a single C++ file and chained a long
-series of SPRT-verified improvements. It measured itself at 3030–3045 and was
-rated 3045.
+series of SPRT-verified improvements. It measured itself at 3030–3045 and is
+rated 3044.
 
 **Haiku 5.5** wrote its whole first engine, about 1,000 lines in one C++ file,
 in eight minutes: perft passed to depth 5 at minute eight and it played its
@@ -307,17 +395,20 @@ Elo above Sonnet 5, which it beat 58–42 in their head-to-head.
 
 **Sonnet 5** had one of the fastest perft passes but spent much of the first
 half of its run on reliability, including a crash traced to running the
-search on a spawned thread under MinGW. It finished at 2703, close to its own
+search on a spawned thread under MinGW. It finished at 2702, close to its own
 estimate of 2720–2730.
 
-The first eight models' self-estimates all landed within their stated
-uncertainty of the measured rating. Fable 5.2's is the first to miss: 3542 is
-8 Elo below the bottom of its 3550–3630 range, although the fit without the
-two off-scale anchors (3571) is inside it. It had tested only against Stash,
-and the Stash ladder flatters an engine measured that way: its 79% against
-Stash 37 was its most favourable result against any anchor. None of the nine
-engines lost a game on time, disconnected or played an illegal move in any of
-the 12,600 rating games.
+Nine of the eleven models' self-estimates landed within their stated
+uncertainty of the measured rating when they were first rated. The exceptions
+are Fable 5.2, which estimated 3550–3630 and is rated 3545, and Gemini 4 Neon,
+which estimated 3485–3545 and is rated 3472. Both had tested only against
+Stash, and the Stash ladder flatters an engine measured that way: Stash 37 was
+the most favourable anchor for each of the top three (79%, 70% and 66%).
+Leaving out the two off-scale anchors puts both back inside their ranges, at
+3573 and 3494. Astra 6.3 would have made the same mistake from Stash 37 alone,
+which implied 3533. Its Koivisto matches pulled the estimate down to 3470, 11
+Elo from its rating. None of the eleven engines lost a game on time,
+disconnected or played an illegal move in any of the 18,000 rating games.
 
 ## Running the benchmark on a new model
 
